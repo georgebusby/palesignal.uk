@@ -21,3 +21,10 @@
 
 ## 2027
 Target 12 recorded mixes and four gigs; occasional collaborations while retaining solo identity. Do not publish provisional dates.
+
+## December / January launch
+- [ ] Approve v0.2 design and test embedded player.
+- [ ] Upload at least two historical mixes in December.
+- [ ] Add their metadata and covers to mixes.json (newest featured first).
+- [ ] Launch in early January 2027 with first new mix of the year.
+- [ ] Approve square mark and update social profiles.
