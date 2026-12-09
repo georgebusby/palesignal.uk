@@ -40,17 +40,25 @@ function render(mixes) {
         return;
     }
 
+    // Feature an explicitly selected mix; otherwise show the archive evenly.
+    const featuredIndex = validMixes.findIndex(mix => mix.featured === true);
+    if (featuredIndex > 0) {
+        const [featured] = validMixes.splice(featuredIndex, 1);
+        validMixes.unshift(featured);
+    }
+
     // Automatically adapt the catalogue layout.
     target.classList.toggle('compact', validMixes.length >= 5);
 
     validMixes.forEach((mix, i) => {
+        const isFeatured = featuredIndex >= 0 && i === 0;
 
         const url = new URL(mix.url);
 
         const card = node(
             'article',
             null,
-            i === 0 ? 'mix featured' : 'mix'
+            isFeatured ? 'mix featured' : 'mix'
         );
 
         // Artwork
@@ -69,7 +77,7 @@ function render(mixes) {
 
         info.append(
             node('p',
-                i === 0 ? 'LATEST MIX' : 'FROM THE ARCHIVE',
+                isFeatured ? 'LATEST MIX' : 'FROM THE ARCHIVE',
                 'eyebrow'
             ),
             node('h3', mix.title),
